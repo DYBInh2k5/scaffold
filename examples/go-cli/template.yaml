@@ -1,0 +1,73 @@
+name: go-cli
+description: A minimal Go CLI project using cobra
+variables:
+  - project_name
+  - author
+  - module_name
+
+dirs:
+  - path: cmd
+  - path: internal
+
+files:
+  - path: main.go
+    content: |
+      package main
+
+      import "{{module_name}}/cmd"
+
+      func main() {
+      	cmd.Execute()
+      }
+
+  - path: cmd/root.go
+    content: |
+      package cmd
+
+      import (
+      	"fmt"
+      	"os"
+
+      	"github.com/spf13/cobra"
+      )
+
+      var rootCmd = &cobra.Command{
+      	Use:   "{{project_name}}",
+      	Short: "A brief description of {{project_name}}",
+      	Run: func(cmd *cobra.Command, args []string) {
+      		fmt.Println("Hello from {{project_name}}!")
+      	},
+      }
+
+      func Execute() {
+      	if err := rootCmd.Execute(); err != nil {
+      		fmt.Fprintln(os.Stderr, err)
+      		os.Exit(1)
+      	}
+      }
+
+  - path: go.mod
+    content: |
+      module {{module_name}}
+
+      go 1.21
+
+      require github.com/spf13/cobra v1.8.0
+
+  - path: README.md
+    content: |
+      # {{project_name}}
+
+      Author: {{author}}
+
+      ## Usage
+
+      ```bash
+      go run main.go
+      ```
+
+  - path: .gitignore
+    content: |
+      {{project_name}}
+      *.exe
+      dist/

@@ -1,0 +1,50 @@
+name: python-script
+description: A simple Python CLI script with argparse
+variables:
+  - project_name
+  - author
+
+dirs:
+  - path: src
+
+files:
+  - path: main.py
+    content: |
+      #!/usr/bin/env python3
+      """{{project_name}} - by {{author}}"""
+
+      import argparse
+
+
+      def main():
+          parser = argparse.ArgumentParser(description="{{project_name}}")
+          parser.add_argument("--name", default="World", help="Name to greet")
+          args = parser.parse_args()
+          print(f"Hello, {args.name}!")
+
+
+      if __name__ == "__main__":
+          main()
+
+  - path: requirements.txt
+    content: |
+      # Add your dependencies here
+
+  - path: README.md
+    content: |
+      # {{project_name}}
+
+      Author: {{author}}
+
+      ## Usage
+
+      ```bash
+      python main.py --name YourName
+      ```
+
+  - path: .gitignore
+    content: |
+      __pycache__/
+      *.pyc
+      .venv/
+      dist/
